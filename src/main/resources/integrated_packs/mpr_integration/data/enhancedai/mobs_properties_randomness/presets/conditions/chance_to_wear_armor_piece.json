@@ -1,0 +1,41 @@
+[
+	{
+		"condition": "chance",
+		"chance": {
+			"value": 0.5,
+			"modifiers": [
+				{
+					"modifier": "difficulty",
+					"operation": "add",
+					"hard": 0.25
+				},
+				{
+					"modifier": "condition",
+					"operation": "add",
+					"value": 0.20,
+					"conditions": [
+						{
+							"condition": "moon_phase",
+							"phases": [ "full_moon" ]
+						},
+						{
+							"condition": "light_level",
+							"light_level": {
+								"min": 12,
+								"max": 15
+							},
+							"type": "sky"
+						}
+					]
+				},
+				{
+					"modifier": "deepness",
+					"operation": "add",
+					"amount_per_step": 0.10,
+					"step": 64,
+					"starting_y": 64
+				}
+			]
+		}
+	}
+]
