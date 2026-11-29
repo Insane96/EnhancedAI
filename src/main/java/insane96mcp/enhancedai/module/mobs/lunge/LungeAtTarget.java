@@ -22,7 +22,7 @@ public class LungeAtTarget extends Feature {
 	public static final TagKey<EntityType<?>> AFFECTED_ENTITY_TYPES = TagKey.create(Registries.ENTITY_TYPE, EnhancedAI.id("mobs/can_lunge"));
 
 	@Config(min = 0d, max = 1d, description = "Chance for a mob to be able to lunge. Rolled when the mob spawns.")
-	public static Double chance = 1d;
+	public static Double chance = 0.3d;
 	@Config(min = 0d, max = 32d, description = "Minimum distance from the target to lunge")
 	public static Double minDistance = 3d;
 	@Config(min = 0d, max = 32d, description = "Maximum distance from the target to lunge")

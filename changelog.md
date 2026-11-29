@@ -1,3 +1,6 @@
+# Upcoming
+* Now only 30% of the mobs Lunge at the target
+
 # 4.3.4.0
 * Phantoms now look for players within their follow range horizontally (vanilla is 16 blocks), so they no longer keep circling without attacking when the player is far from them
 * Grabbed entities from Phantoms' can now be configured to hang from below or sit on top like on any other mob
