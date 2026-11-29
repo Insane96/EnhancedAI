@@ -34,6 +34,29 @@
                 },
                 { "preset": "enhancedai:in_overworld_cave" }
             ]
+        },
+        {
+            "property": "enhancedai:change_data",
+            "data": "enhancedai:miner_mobs/miner",
+            "value": 1,
+            "conditions": [
+                { "condition": "chance", "chance": 0.05 },
+                { "condition": "moon_phase", "phases": [ "full_moon" ] },
+                { "condition": "light_level", "light_level": { "min": 1, "max": 15 }, "type": "sky" },
+                { "condition": "dimension", "dimensions": [ "minecraft:overworld" ] },
+                {
+                    "condition": "block_in",
+                    "blocks": [
+                        "minecraft:water",
+                        "minecraft:kelp",
+                        "minecraft:kelp_plant",
+                        "minecraft:seagrass",
+                        "minecraft:tall_seagrass",
+                        "minecraft:bubble_column"
+                    ],
+                    "inverted": true
+                }
+            ]
         }
     ]
 }
