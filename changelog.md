@@ -1,5 +1,7 @@
-# Upcoming
+# 4.3.5.0
 * Now only 30% of the mobs Lunge at the target
+* MPR Integration
+  * Zombies now have a 5% chance to spawn as miners outside during full moons
 
 # 4.3.4.0
 * Phantoms now look for players within their follow range horizontally (vanilla is 16 blocks), so they no longer keep circling without attacking when the player is far from them
