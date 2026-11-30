@@ -47,7 +47,9 @@ public class WebThrowGoal extends Goal {
 		double d2 = this.target.getZ() - this.mob.getZ();
 		double distanceXZ = Math.sqrt(d0 * d0 + d2 * d2);
 		double yPos = this.target.getY(0d);
-		yPos += this.target.getEyeHeight() * 0.5 + (distanceY / distanceXZ);
+		yPos += this.target.getEyeHeight() * 0.5;
+		if (distanceXZ != 0d)
+			yPos += (distanceY / distanceXZ);
 		double d1 = yPos - thrownWeb.getY();
 		thrownWeb.shoot(d0, d1 + distanceXZ * 0.18d, d2, f * 1.1f + ((float)distance / 32f) + (float)Math.max(distanceY / 48d, 0f), 0);
 		thrownWeb.setDamage(WebThrower.DAMAGE.get(this.mob).floatValue());
