@@ -1,3 +1,6 @@
+# Upcoming
+* Villagers and Wandering Traders no longer break vehicles
+
 # 4.3.5.1
 * Explosion Overhaul integration fixed (name changed to Explosion Tweaks)
 
