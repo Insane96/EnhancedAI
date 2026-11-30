@@ -42,6 +42,7 @@ public class PickUpAndThrowGoal extends Goal {
 
         if (this.mob.getFirstPassenger() instanceof Mob passenger) {
 			this.pickUp = passenger;
+			this.actualTarget = this.mob.getTarget();
 			return true;
 		}
 
