@@ -29,7 +29,14 @@ public class AvoidExplosionGoal extends Goal {
 	}
 
 	public boolean canUse() {
-		if (this.run && this.avoidTarget.distanceToSqr(entity) < getFarDistanceSqr() && (this.path == null || this.path.isDone())) {
+		if (!this.run)
+			return false;
+		if (this.avoidTarget == null || !this.avoidTarget.isAlive() || this.avoidTarget.isRemoved()) {
+			this.run = false;
+			this.avoidTarget = null;
+			return false;
+		}
+		if (this.avoidTarget.distanceToSqr(entity) < getFarDistanceSqr() && (this.path == null || this.path.isDone())) {
 			Vec3 vector3d;
 			int t = 0;
 			do {
