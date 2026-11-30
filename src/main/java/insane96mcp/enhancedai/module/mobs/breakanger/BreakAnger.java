@@ -44,9 +44,9 @@ public class BreakAnger extends JsonFeature {
 			return;
 
 		for (BreakAngerConfig breakAngerConfig : angeringList) {
-			List<Mob> entities = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(breakAngerConfig.range));
 			if (!breakAngerConfig.block.matches(event.getState().getBlock()))
 				continue;
+			List<Mob> entities = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(breakAngerConfig.range));
 			entities.stream()
 					.filter(mob -> breakAngerConfig.entity.matches(mob.getType()))
 					.filter(mob -> !breakAngerConfig.requiresLineOfSight || mob.hasLineOfSight(player))
