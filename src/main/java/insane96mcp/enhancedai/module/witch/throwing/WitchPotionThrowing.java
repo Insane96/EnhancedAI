@@ -114,7 +114,7 @@ public class WitchPotionThrowing extends Feature {
                 || witch.isDrinkingPotion())
             return;
 
-        if (WitchPotionThrowing.shouldUseSlowFalling() && witch.fallDistance > 7 && !witch.hasEffect(MobEffects.SLOW_FALLING)) {
+        if (USE_SLOW_FALL.get(witch) && witch.fallDistance > 7 && !witch.hasEffect(MobEffects.SLOW_FALLING)) {
             ItemStack slowFallingStack = MCUtils.createPotionStackFromEffectInstances(Items.SPLASH_POTION, List.of(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0)));
             witch.getLookControl().setLookAt(witch.getX(), witch.getY(), witch.getZ());
             if (!witch.isSilent())
