@@ -1,3 +1,6 @@
+# 4.3.5.1
+* Explosion Overhaul integration fixed (name changed to Explosion Tweaks)
+
 # 4.3.5.0
 * Now only 30% of the mobs Lunge at the target
 * MPR Integration
