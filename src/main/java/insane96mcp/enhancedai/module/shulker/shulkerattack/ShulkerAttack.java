@@ -38,6 +38,7 @@ public class ShulkerAttack extends Feature {
                 || !(event.getEntity() instanceof Shulker shulker)) return;
 
         GoalHelper.removeGoal(shulker.goalSelector, Shulker.ShulkerAttackGoal.class);
+        GoalHelper.removeGoal(shulker.goalSelector, EAIShulkerAttackGoal.class);
 
         EAIShulkerAttackGoal attackGoal = new EAIShulkerAttackGoal(shulker);
         shulker.goalSelector.addGoal(2, attackGoal);

@@ -2,6 +2,7 @@ package insane96mcp.enhancedai.module.spider;
 
 import insane96mcp.enhancedai.module.EAIModules;
 import insane96mcp.enhancedai.module.mobs.Spawning;
+import insane96mcp.enhancedai.utils.GoalHelper;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.config.Config;
@@ -22,6 +23,7 @@ public class StuckFix extends Feature {
 				|| !(event.getEntity() instanceof Spider spider)
 				|| !stuckFix)
 			return;
+		GoalHelper.removeGoal(spider.goalSelector, DestuckWallGoal.class);
 		spider.goalSelector.addGoal(0, new DestuckWallGoal(spider));
 	}
 }

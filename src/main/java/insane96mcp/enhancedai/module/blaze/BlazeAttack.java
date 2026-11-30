@@ -62,6 +62,7 @@ public class BlazeAttack extends Feature {
             return;
 
         GoalHelper.removeGoal(blaze.goalSelector, Blaze.BlazeAttackGoal.class);
+        GoalHelper.removeGoal(blaze.goalSelector, EAIBlazeAttackGoal.class);
         blaze.goalSelector.addGoal(4, new EAIBlazeAttackGoal(blaze));
 
         TIME_BETWEEN_FIREBALLS.applyIfAbsent(blaze, timeBetweenFireballs.getIntRandBetween(blaze.getRandom()));
