@@ -18,6 +18,6 @@ public class MagmaCubeSurfSpeed extends Feature {
     public static Double speedMultiplier = 3d;
 
     public static double getSpeedMultiplier(MagmaCube magmaCube) {
-        return isEnabled(MagmaCubeSurfSpeed.class) && !Spawning.isUnaffectedByFeatures(magmaCube) ? speedMultiplier : 1d;
+        return isEnabled(MagmaCubeSurfSpeed.class) && magmaCube.getType().is(AFFECTED_ENTITY_TYPES) && !Spawning.isUnaffectedByFeatures(magmaCube) ? speedMultiplier : 1d;
     }
 }
