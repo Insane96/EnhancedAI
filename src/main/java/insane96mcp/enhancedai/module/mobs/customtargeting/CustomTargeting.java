@@ -2,6 +2,7 @@ package insane96mcp.enhancedai.module.mobs.customtargeting;
 
 import insane96mcp.enhancedai.EnhancedAI;
 import insane96mcp.enhancedai.module.EAIModules;
+import insane96mcp.enhancedai.module.mobs.Spawning;
 import insane96mcp.insanelib.core.JsonFeature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.Module;
@@ -40,6 +41,7 @@ public class CustomTargeting extends JsonFeature {
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public void onEntityJoinLevel(EntityJoinLevelEvent event) {
 		if (!this.isEnabled()
+				|| Spawning.isUnaffectedByFeatures(event.getEntity())
 				|| event.getLevel().isClientSide
 				|| !(event.getEntity() instanceof Mob mob))
 			return;
