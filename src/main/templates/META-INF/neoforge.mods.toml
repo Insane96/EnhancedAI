@@ -41,6 +41,6 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="explosiontweaks"
     type="optional"
-    versionRange="[1.0.0.1,)"
+    versionRange="${explosiontweaks_version_range}"
     ordering="NONE"
     side="BOTH"

@@ -96,7 +96,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
-            insanelib_version_range: insanelib_version_range
+            insanelib_version_range: insanelib_version_range,
+            explosiontweaks_version_range: explosiontweaks_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
