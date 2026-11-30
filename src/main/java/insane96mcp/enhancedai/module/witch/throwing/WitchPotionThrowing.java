@@ -99,6 +99,7 @@ public class WitchPotionThrowing extends Feature {
 		USE_SLOW_FALL.applyIfAbsent(witch, useSlowFalling);
 		INVISIBILITY_HEALTH_THRESHOLD.applyIfAbsent(witch, invisibilityHealthThreshold);
 		GoalHelper.removeGoal(witch.goalSelector, RangedAttackGoal.class);
+		GoalHelper.removeGoal(witch.goalSelector, WitchThrowPotionGoal.class);
 		witch.goalSelector.addGoal(2, new WitchThrowPotionGoal(witch));
 		//witch.targetSelector.addGoal(2, new WitchBuffAllyGoal<>(witch, Mob.class, true, (livingEntity -> livingEntity != null && !witch.hasActiveRaid() && livingEntity.getType() != EntityType.WITCH)));
     }

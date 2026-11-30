@@ -4,6 +4,7 @@ import insane96mcp.enhancedai.EnhancedAI;
 import insane96mcp.enhancedai.data.EAIData;
 import insane96mcp.enhancedai.module.EAIModules;
 import insane96mcp.enhancedai.module.mobs.Spawning;
+import insane96mcp.enhancedai.utils.GoalHelper;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.Module;
@@ -127,6 +128,7 @@ public class VillagerGolemRepair extends Feature {
             SEEK_SPEED.applyIfAbsent(mob, seekSpeed);
             SEEK_RETRY_COOLDOWN.applyIfAbsent(mob, seekRetryCooldown);
             ENEMY_CHECK_RADIUS.applyIfAbsent(mob, enemyCheckRadius);
+            GoalHelper.removeGoal(mob.goalSelector, GolemSeekRepairGoal.class);
             mob.goalSelector.addGoal(1, new GolemSeekRepairGoal(mob));
         }
     }

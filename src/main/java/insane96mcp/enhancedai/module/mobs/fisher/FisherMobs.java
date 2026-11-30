@@ -4,6 +4,7 @@ import insane96mcp.enhancedai.EnhancedAI;
 import insane96mcp.enhancedai.data.EAIData;
 import insane96mcp.enhancedai.module.EAIModules;
 import insane96mcp.enhancedai.module.mobs.Spawning;
+import insane96mcp.enhancedai.utils.GoalHelper;
 import insane96mcp.insanelib.core.ModNBTData;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
@@ -88,6 +89,7 @@ public class FisherMobs extends Feature {
 			mob.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.FISHING_ROD));
 
 		ModNBTData.put(mob, HAS_FISHING_ROD_BEEN_GIVEN, true);
+		GoalHelper.removeGoal(mob.goalSelector, FishingTargetGoal.class);
 		mob.goalSelector.addGoal(1, new FishingTargetGoal(mob));
 		HOOK_HANDS_CHANCE.applyIfAbsent(mob, hookHandsChance);
 		REEL_IN_TICKS.applyIfAbsent(mob, (int) reelInTicks.getByDifficulty(mob.level()));

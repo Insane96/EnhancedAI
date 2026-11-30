@@ -34,6 +34,7 @@ public class SilverfishMergeWithStone extends Feature {
 			return;
 
 		GoalHelper.removeGoal(silverfish.goalSelector, Silverfish.SilverfishMergeWithStoneGoal.class);
+		GoalHelper.removeGoal(silverfish.goalSelector, EAISilverfishMergeWithStoneGoal.class);
 		silverfish.goalSelector.addGoal(5, new EAISilverfishMergeWithStoneGoal(silverfish));
 
 		CHANCE_TO_MERGE_WITH_STONE.applyIfAbsent(silverfish, chanceToMergeWithStone);
