@@ -1,16 +1,16 @@
 package insane96mcp.enhancedai.integration;
 
-import insane96mcp.explosionoverhaul.feature.BaseFeature;
+import insane96mcp.explosiontweaks.feature.BaseFeature;
 import insane96mcp.insanelib.core.ModNBTData;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.fml.ModList;
 
 /**
- * Soft dependency on Explosion Overhaul. Every call is guarded by {@link #isLoaded()} so that
+ * Soft dependency on Explosion Tweaks. Every call is guarded by {@link #isLoaded()} so that
  * {@link BaseFeature} is never resolved when the mod is missing.
  */
-public class ExplosionOverhaulIntegration {
-	public static final String MOD_ID = "explosionoverhaul";
+public class ExplosionTweaksIntegration {
+	public static final String MOD_ID = "explosiontweaks";
 
 	private static Boolean loaded;
 
@@ -41,7 +41,7 @@ public class ExplosionOverhaulIntegration {
 			Impl.resetRayStrengthMultiplier(entity);
 	}
 
-	/// Only loaded when Explosion Overhaul is present
+	/// Only loaded when Explosion Tweaks is present
 	private static class Impl {
 		static void setKnockbackMultiplier(Entity entity, float knockbackMultiplier) {
 			BaseFeature.setKnockbackMultiplier(entity, knockbackMultiplier);
