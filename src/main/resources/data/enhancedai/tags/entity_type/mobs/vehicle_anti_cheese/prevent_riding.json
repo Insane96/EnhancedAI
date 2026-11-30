@@ -1,7 +1,5 @@
 {
     "values": [
-        "minecraft:villager",
-        "minecraft:wandering_trader",
         "minecraft:cave_spider",
         "#enhancedai:zombies",
         "minecraft:enderman",
