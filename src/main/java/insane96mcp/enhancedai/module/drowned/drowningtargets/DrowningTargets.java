@@ -65,14 +65,15 @@ public class DrowningTargets extends Feature {
     public void onDismount(EntityMountEvent event) {
         if (!this.isEnabled()
                 || !event.isDismounting()
-                || !(event.getEntityBeingMounted() instanceof Drowned drowned)
-                || drowned.isDeadOrDying()
-                || !event.getEntityBeingMounted().isAlive()
+                || !(event.getEntityBeingMounted() instanceof PathfinderMob mob)
+                || mob.isDeadOrDying()
+                || !mob.isAlive()
                 || !(event.getEntityMounting() instanceof Player player)
                 || player.isCreative()
-                || !DROWNING_TARGETS.get(drowned)
+                || player.isSpectator()
+                || !DROWNING_TARGETS.get(mob)
                 || !player.isAlive()
-                || !GoalHelper.isRunning(drowned.goalSelector, DrownTargetGoal.class))
+                || !GoalHelper.isRunning(mob.goalSelector, DrownTargetGoal.class))
             return;
 
         event.setCanceled(true);
