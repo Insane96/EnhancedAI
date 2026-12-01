@@ -21,7 +21,7 @@ public class SlimeJumpDelay extends Feature {
     public static final TagKey<EntityType<?>> AFFECTED_ENTITY_TYPES = TagKey.create(Registries.ENTITY_TYPE, EnhancedAI.id("slime/jump_rate"));
 
     @Config
-    public static MinMaxConfig jumpDelay = new MinMaxConfig(5, 15);
+    public static MinMaxConfig jumpDelay = new MinMaxConfig(10, 20);
 
 	public static EAIData<Integer> JUMP_DELAY_MIN;
 	public static EAIData<Integer> JUMP_DELAY_MAX;

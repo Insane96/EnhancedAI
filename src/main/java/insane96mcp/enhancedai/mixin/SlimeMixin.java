@@ -1,5 +1,7 @@
 package insane96mcp.enhancedai.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import insane96mcp.enhancedai.module.slime.SlimeAttackFix;
@@ -11,15 +13,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Slime.class)
 public abstract class SlimeMixin extends Mob {
@@ -48,22 +46,20 @@ public abstract class SlimeMixin extends Mob {
         return 1 + this.getRandom().nextInt(SlimeSize.maxSpawnSize);
     }
 
-    @Inject(method = "getJumpDelay", at = @At("RETURN"), cancellable = true)
-    public void onJumpDelay(CallbackInfoReturnable<Integer> cir) {
+    @ModifyReturnValue(method = "getJumpDelay", at = @At("RETURN"))
+    public int onJumpDelay(int original) {
         if (!Feature.isEnabled(SlimeJumpDelay.class)
                 || !this.getType().is(SlimeJumpDelay.AFFECTED_ENTITY_TYPES)
                 || !SlimeJumpDelay.JUMP_DELAY_MIN.has(this)
                 || !SlimeJumpDelay.JUMP_DELAY_MAX.has(this))
-            return;
+            return original;
 
-        cir.setReturnValue(Mth.nextInt(this.random, SlimeJumpDelay.JUMP_DELAY_MIN.get(this), SlimeJumpDelay.JUMP_DELAY_MAX.get(this)));
+        return Mth.nextInt(this.random, SlimeJumpDelay.JUMP_DELAY_MIN.get(this), SlimeJumpDelay.JUMP_DELAY_MAX.get(this));
     }
 
-    @Inject(method = "playerTouch", at = @At("HEAD"), cancellable = true)
-    public void onPlayerTouch(Player player, CallbackInfo ci) {
-        if (!Feature.isEnabled(SlimeAttackFix.class))
-            return;
-        ci.cancel();
+    @WrapWithCondition(method = "playerTouch", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Slime;dealDamage(Lnet/minecraft/world/entity/LivingEntity;)V"))
+    public boolean onPlayerTouchDealDamage(Slime instance, LivingEntity livingEntity) {
+        return !Feature.isEnabled(SlimeAttackFix.class);
     }
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;tick()V"))
