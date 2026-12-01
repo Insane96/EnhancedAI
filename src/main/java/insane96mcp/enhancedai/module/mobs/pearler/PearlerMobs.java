@@ -4,6 +4,7 @@ import insane96mcp.enhancedai.EnhancedAI;
 import insane96mcp.enhancedai.data.EAIData;
 import insane96mcp.enhancedai.module.EAIModules;
 import insane96mcp.enhancedai.module.mobs.Spawning;
+import insane96mcp.enhancedai.utils.GoalHelper;
 import insane96mcp.insanelib.core.ModNBTData;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
@@ -53,6 +54,7 @@ public class PearlerMobs extends Feature {
 			mob.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.ENDER_PEARL, enderPearlAmount.getIntRandBetween(mob.getRandom())));
 
 		ModNBTData.put(mob, HAS_ENDER_PEARL_BEEN_GIVEN, true);
+		GoalHelper.removeGoal(mob.goalSelector, PearlUseGoal.class);
 		mob.goalSelector.addGoal(2, new PearlUseGoal(mob));
 		INACCURACY.applyIfAbsent(mob, inaccuracy);
 	}

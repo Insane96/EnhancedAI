@@ -80,9 +80,11 @@ public class MineTowardsTargetGoal extends Goal {
 		if (this.target == null || !this.target.isAlive())
 			return false;
 
+		BlockState currentState = this.miner.level().getBlockState(this.targetBlocks.get(0));
 		return this.targetBlocks.get(0).distSqr(this.miner.blockPosition()) < this.reachDistance * this.reachDistance
 				&& this.miner.getNavigation().isDone()
-				&& !this.miner.level().getBlockState(this.targetBlocks.get(0)).isAir()
+				&& !currentState.isAir()
+				&& (this.blockState == null || currentState.is(this.blockState.getBlock()))
 				//The path is null when the mob is not on the ground (e.g. on a ladder)
 				&& (this.path == null || this.path.getDistToTarget() > 1.5d || !this.miner.hasLineOfSight(this.target));
 	}

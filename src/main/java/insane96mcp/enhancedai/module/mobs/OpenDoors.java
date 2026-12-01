@@ -46,6 +46,6 @@ public class OpenDoors extends Feature {
     }
 
     public static boolean shouldBeAbleToOpenDoors(Mob mob) {
-        return Feature.isEnabled(OpenDoors.class) && mob.getType().is(AFFECTED_ENTITY_TYPES);
+        return Feature.isEnabled(OpenDoors.class) && mob.getType().is(AFFECTED_ENTITY_TYPES) && !Spawning.isUnaffectedByFeatures(mob);
     }
 }
