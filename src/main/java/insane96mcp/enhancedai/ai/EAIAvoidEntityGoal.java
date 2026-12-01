@@ -14,6 +14,7 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
+import java.util.EnumSet;
 import java.util.function.Predicate;
 
 public class EAIAvoidEntityGoal<T extends LivingEntity> extends Goal {
@@ -55,6 +56,7 @@ public class EAIAvoidEntityGoal<T extends LivingEntity> extends Goal {
         this.builtTargetSelector = TargetingConditions.forCombat()
                 .range(this.avoidDistanceFar.get(this.goalOwner))
                 .selector(predicate);
+        this.setFlags(EnumSet.of(Flag.MOVE));
     }
 
     @Override

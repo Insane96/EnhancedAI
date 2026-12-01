@@ -58,8 +58,10 @@ public class VillagerAttacking extends Feature {
                 || !villager.getType().is(AFFECTED_ENTITY_TYPES))
             return;
 
+        GoalHelper.removeGoal(villager.targetSelector, EAIVillagerHurtByTargetGoal.class);
         villager.targetSelector.addGoal(1, (new EAIVillagerHurtByTargetGoal(villager)).setAlertOthers());
-        villager.goalSelector.addGoal(1, new MeleeAttackGoal(villager, 1f, false));
+        if (!GoalHelper.hasGoal(villager.goalSelector, MeleeAttackGoal.class))
+            villager.goalSelector.addGoal(1, new MeleeAttackGoal(villager, 1f, false));
 
 		FIGHTS_BACK_ENEMIES.applyIfAbsent(villager, villagersFightBackEnemies);
 		ATTACK_BELOW_REPUTATION.applyIfAbsent(villager, minReputationFightBack);

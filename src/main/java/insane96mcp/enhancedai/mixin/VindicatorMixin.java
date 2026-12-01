@@ -22,7 +22,7 @@ public abstract class VindicatorMixin extends AbstractIllager {
 	@Expression("flag")
 	@ModifyExpressionValue(method = "customServerAiStep", at = @At("MIXINEXTRAS:EXPRESSION"))
 	public boolean onSetCanOpenDoors(boolean original) {
-		if (OpenDoors.shouldBeAbleToOpenDoors((Vindicator) (Object) this))
+		if (OpenDoors.shouldBeAbleToOpenDoors((Vindicator) (Object) this) && OpenDoors.CAN_OPEN_DOORS.has(this))
 			return OpenDoors.CAN_OPEN_DOORS.get(this);
 		return original;
 	}

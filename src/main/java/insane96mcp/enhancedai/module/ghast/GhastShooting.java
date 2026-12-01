@@ -53,7 +53,7 @@ public class GhastShooting extends Feature {
 
         ArrayList<Goal> goalsToRemove = new ArrayList<>();
         ghast.goalSelector.getAvailableGoals().forEach(prioritizedGoal -> {
-            if (prioritizedGoal.getGoal() instanceof Ghast.GhastShootFireballGoal)
+            if (prioritizedGoal.getGoal() instanceof Ghast.GhastShootFireballGoal || prioritizedGoal.getGoal() instanceof GhastShootFireballGoal)
                 goalsToRemove.add(prioritizedGoal.getGoal());
         });
 

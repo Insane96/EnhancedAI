@@ -64,6 +64,7 @@ public class PillagerShoot extends Feature {
 
 		//Remove Crossbow Goal
 		GoalHelper.removeGoal(pillager.goalSelector, RangedCrossbowAttackGoal.class);
+		GoalHelper.removeGoal(pillager.goalSelector, EAIPillagerAttackGoal.class);
 
 		pillager.goalSelector.addGoal(3, new EAIPillagerAttackGoal(pillager, 1d));
 		SHOOTING_RANGE.applyIfAbsent(pillager, shootingRange.getIntRandBetween(pillager.getRandom()));

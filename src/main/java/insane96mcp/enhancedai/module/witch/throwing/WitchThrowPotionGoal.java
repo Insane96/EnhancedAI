@@ -113,7 +113,9 @@ public class WitchThrowPotionGoal extends Goal {
             double dirZ = this.target.getZ() - this.witch.getZ();
             double distanceXZ = Math.sqrt(dirX * dirX + dirZ * dirZ);
             double yPos = this.target.getY(0d);
-            yPos += this.target.getEyeHeight() * 0.1 + (distanceY / distanceXZ);
+            yPos += this.target.getEyeHeight() * 0.1;
+            if (distanceXZ != 0d)
+                yPos += (distanceY / distanceXZ);
             double dirY = yPos - thrownpotion.getY();
             thrownpotion.shoot(dirX, dirY + distanceXZ * 0.18d, dirZ, 1.1f + ((float) distance / 32f) + (float) Math.max(distanceY / 48d, 0f), WitchPotionThrowing.INACCURACY.get(this.witch).floatValue());
             if (!witch.isSilent()) {

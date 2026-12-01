@@ -88,7 +88,9 @@ public class FishingTargetGoal extends Goal {
             this.fishingHook = new EAIFishingHook(this.fisher, this.fisher.level());
             this.fishingHook.setPos(this.fisher.getEyePosition(1f).x, this.fisher.getEyePosition(1f).y + 0.1d, this.fisher.getEyePosition(1f).z);
             double yPos = this.target.getY(0d);
-            yPos += this.target.getEyeHeight() * 0.5 + (distanceY / distanceXZ);
+            yPos += this.target.getEyeHeight() * 0.5;
+            if (distanceXZ != 0d)
+                yPos += (distanceY / distanceXZ);
             double dirY = yPos - this.fishingHook.getY();
             this.fishingHook.shoot(dirX, dirY + distanceXZ * 0.17d, dirZ, 1.1f + ((float) distance / 32f) + (float) Math.max(distanceY / 48d, 0f), FisherMobs.INACCURACY.get(this.fisher));
             this.fisher.level().addFreshEntity(fishingHook);
