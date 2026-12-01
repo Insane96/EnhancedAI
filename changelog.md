@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.6.1
 * Fixed entities grabbed by Phantoms not being able to hit them to get released
 
 # 4.3.6.0
