@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.6.0
 * Villagers and Wandering Traders no longer break vehicles
 * Increased default Slime Jump Delay
 * Thanks to Spagles for the following fixes
