@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed entities grabbed by Phantoms not being able to hit them to get released
+
 # 4.3.6.0
 * Villagers and Wandering Traders no longer break vehicles
 * Increased default Slime Jump Delay
