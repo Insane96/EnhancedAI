@@ -1,5 +1,16 @@
 # Upcoming
 * Villagers and Wandering Traders no longer break vehicles
+* Increased default Slime Jump Delay
+* Thanks to Spagles for the following fixes
+  * Animals fleeing from players no longer get distracted by food, breeding or wandering around
+  * Miners now stop mining if the block they're breaking turns into another block
+  * Mobs no longer keep trying to run away from creepers and TNT that have already exploded
+  * Fisher, Web Thrower mobs and Witches no longer throw broken projectiles when the target is right above or below them
+  * Mobs that pick up and throw other mobs now aim at the current target when already carrying a mob
+  * Mobs that drown their targets (not only Drowned) now prevent players from dismounting; spectators can now always dismount
+  * Mobs excluded from the mod's AI changes (blacklisted spawn types or tagged as unaffected) no longer get custom targeting, door opening or slime jump delay changes, and Witches no longer use Slow Falling when falling
+  * Faster lava swimming for Magma Cubes now only applies to the entities in its tag
+  * Breaking blocks no longer looks for nearby mobs to anger when the block isn't in the break anger list (performance)
 
 # 4.3.5.1
 * Explosion Overhaul integration fixed (name changed to Explosion Tweaks)

@@ -153,8 +153,4 @@ public class WitchPotionThrowing extends Feature {
         }
         return true;
     }
-
-    public static boolean shouldUseSlowFalling() {
-        return isEnabled(WitchPotionThrowing.class) && useSlowFalling;
-    }
 }
