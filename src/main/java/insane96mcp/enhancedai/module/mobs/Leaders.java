@@ -23,6 +23,7 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -35,11 +36,12 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 import java.util.List;
 
@@ -241,8 +243,9 @@ public class Leaders extends Feature {
         }
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent event) {
+    //HIGH so that other mods can change or collect the leader's loot like any other drop
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onDrops(LivingDropsEvent event) {
         if (!this.isEnabled()
                 || !(event.getEntity() instanceof Mob mob)
                 || !LEADER.get(mob)
@@ -263,7 +266,11 @@ public class Leaders extends Feature {
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(LEADER_LOOT_TABLE);
         List<ItemStack> items = lootTable.getRandomItems(lootParams);
         for (ItemStack stack : items) {
-            mob.spawnAtLocation(stack);
+            if (stack.isEmpty())
+                continue;
+            ItemEntity itemEntity = new ItemEntity(serverLevel, mob.getX(), mob.getY(), mob.getZ(), stack);
+            itemEntity.setDefaultPickUpDelay();
+            event.getDrops().add(itemEntity);
         }
     }
 
