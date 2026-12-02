@@ -14,8 +14,11 @@ public class Pathfinding extends Feature {
     @Config
     public static Boolean fixWalkingOverOpenTrapdoors = true;
 
-    @Config(description = "If true, mobs can freely pathfind over rails even when not already walking on one (by default only mobs already standing on a rail can walk over other rails)")
+    @Config(description = "If true, mobs with a target can freely pathfind over rails even when not already walking on one (by default only mobs already standing on a rail can walk over other rails). Mobs without a target still avoid rails")
     public static Boolean mobsCanWalkOnRails = true;
+
+    @Config(description = "If true, mobs no longer try to walk through pointed dripstone (and other non-pathfindable blocks that are marked as cautious), getting stuck in them. They can still jump on top of them")
+    public static Boolean preventWalkingThroughPointedDripstone = true;
 
     public static boolean shouldPathfindToStandingPosition() {
         return Feature.isEnabled(Pathfinding.class) && pathfindToStandingPosition;
@@ -27,5 +30,9 @@ public class Pathfinding extends Feature {
 
     public static boolean shouldMobsWalkOnRails() {
         return Feature.isEnabled(Pathfinding.class) && mobsCanWalkOnRails;
+    }
+
+    public static boolean shouldPreventWalkingThroughPointedDripstone() {
+        return Feature.isEnabled(Pathfinding.class) && preventWalkingThroughPointedDripstone;
     }
 }
