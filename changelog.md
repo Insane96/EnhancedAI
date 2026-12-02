@@ -1,3 +1,6 @@
+# 4.3.7.1
+* Leaders' loot is now dropped with the mob's other drops, so other mods can change or collect it (e.g. Rune Enchanting's Telekinesis)
+
 # 4.3.7.0
 * Pathfinding
   * Mobs no longer try to walk through Pointed Dripstone and get stuck in it; they can still jump on top of it
