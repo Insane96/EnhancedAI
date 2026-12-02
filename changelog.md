@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.7.0
 * Pathfinding
   * Mobs no longer try to walk through Pointed Dripstone and get stuck in it; they can still jump on top of it
   * Mobs now walk freely over rails only when they have a target; otherwise they avoid them like in vanilla
