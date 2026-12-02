@@ -44,12 +44,20 @@ public class EAINearestAttackableTarget<T extends LivingEntity> extends ILNeares
 
     @Override
     public boolean canContinueToUse() {
-        if (!Targeting.MUST_SENSE_TARGET.get(this.mob))
-            return super.canContinueToUse();
         LivingEntity target = this.mob.getTarget();
         if (target == null)
             target = this.targetMob;
         if (target == null)
+            return super.canContinueToUse();
+
+        //Visibility (invisibility, sneaking, Ghostly, ...) reduces the range the target is kept in, same as when finding it. Glowing targets are found ignoring visibility, so they're kept too
+        if (!(Targeting.seeGlowingEntities && target.isCurrentlyGlowing())) {
+            double range = Math.max(this.getFollowDistance() * target.getVisibilityPercent(this.mob), 2.0D);
+            if (this.mob.distanceToSqr(target) > range * range)
+                return false;
+        }
+
+        if (!Targeting.MUST_SENSE_TARGET.get(this.mob))
             return super.canContinueToUse();
 
         if (this.canSenseTarget(target))
