@@ -1,3 +1,7 @@
+# 4.3.8.0
+* Drowned now wet the entities they hit, in melee and with Tridents. Being wet does nothing on its own, but other mods can use it (e.g. in Insane's Survival Overhaul it puts out fire)
+  * The `enhancedai:mobs/wetting_attacks` entity type tag can be used to change the mobs
+
 # 4.3.7.1
 * Leaders' loot is now dropped with the mob's other drops, so other mods can change or collect it (e.g. Rune Enchanting's Telekinesis)
 
