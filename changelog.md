@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.9.0
 Requires InsaneLib 2.5.10.0
 * Angry Creepers now drop 4x loot
 
