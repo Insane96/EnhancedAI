@@ -86,6 +86,8 @@ public class CreeperSwell extends Feature {
 	public static Boolean angry$fire = false;
 	@Config(min = 0d, max = 12d, description = "Explosion power of Angry Creeper")
 	public static Double angry$explosionPower = 4d;
+	@Config(min = 0d, max = 64d, description = "Multiplier for the items dropped by the Angry Creeper's loot table. Decimal parts are a chance for one more item")
+	public static Double angry$dropsMultiplier = 4d;
 	@Config(description = "Makes creepers blow up on death like when they were added back in 0.30")
 	public static BlowUpOnDeath blowUpOnDeath = BlowUpOnDeath.NO;
 	@Config(description = "If Explosion Tweaks is installed, Angry creeper will deal more knockback and break more blocks, breaching creepers will break more blocks")
@@ -140,6 +142,7 @@ public class CreeperSwell extends Feature {
 				else
 					creeper.setCustomName(null);
 				NbtTags.setExplosionCausesFire(angry$fire, creeper);
+				NbtTags.setDropsMultiplier(angry$dropsMultiplier, creeper);
 				if (explosionTweaksIntegration) {
 					ExplosionTweaksIntegration.setKnockbackMultiplier(creeper, 2f);
 					ExplosionTweaksIntegration.setRayStrengthMultiplier(creeper, 0.01f);
@@ -156,6 +159,7 @@ public class CreeperSwell extends Feature {
 					creeper.setCustomName(null);
 				if (angry$fire)
 					NbtTags.setExplosionCausesFire(false, creeper);
+				NbtTags.setDropsMultiplier(1d, creeper);
 				if (explosionTweaksIntegration) {
 					ExplosionTweaksIntegration.resetKnockbackMultiplier(creeper);
 					ExplosionTweaksIntegration.resetRayStrengthMultiplier(creeper);
