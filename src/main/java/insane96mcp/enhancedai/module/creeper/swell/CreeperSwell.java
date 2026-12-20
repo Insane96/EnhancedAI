@@ -27,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -223,6 +224,8 @@ public class CreeperSwell extends Feature {
 		if (!this.isEnabled()
 				|| !(event.getEntity() instanceof Creeper creeper)
 				|| !creeper.isDeadOrDying()
+				//Only when the death animation ends. The event also fires when the Creeper's chunk unloads, and exploding there loads chunks while the server is unloading them
+				|| creeper.getRemovalReason() != Entity.RemovalReason.KILLED
 				|| creeper.level().isClientSide
 				|| ModNBTData.get(creeper, BLOW_UP_ON_DEATH_GUARD, Boolean.class))
 			return;
