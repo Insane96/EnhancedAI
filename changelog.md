@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.9.1
 * Fixed a server crash when a dying Creeper's chunk unloaded before its death animation ended
 
 # 4.3.9.0
