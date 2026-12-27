@@ -1,10 +1,12 @@
 # Upcoming
-* Phantoms now fly through blocks like Vexes, and can target and keep attacking players they can't see (e.g. under a roof)
-  * The `enhancedai:phantom/phasing` entity type tag can be used to change the affected phantoms
-  * Phantoms carrying an entity don't fly through blocks, so the carried entity doesn't suffocate
-* Grabbing Phantoms are now disabled by default
-* Fixed players dying while grabbed by a Drowned sometimes appearing on that Drowned's back after respawning (client side only)
-  * Drowned no longer grab targets that are already riding a mob
+* Phantoms
+  * Phantoms now fly through blocks like Vexes, and can target and keep attacking players they can't see (e.g. under a roof)
+    * The `enhancedai:phantom/phasing` entity type tag can be used to change the affected phantoms
+    * Phantoms carrying an entity don't fly through blocks, so the carried entity doesn't suffocate
+  * Grabbing Phantoms are now disabled by default
+* Drowned
+  * Fixed players dying while grabbed by a Drowned sometimes appearing on that Drowned's back after respawning (client side only)
+    * Drowned no longer grab targets that are already riding a mob
 
 # 4.3.9.1
 * Fixed a server crash when a dying Creeper's chunk unloaded before its death animation ended
