@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.10.0
 * Phantoms
   * Phantoms now fly through blocks like Vexes, and can target and keep attacking players they can't see (e.g. under a roof)
     * The `enhancedai:phantom/phasing` entity type tag can be used to change the affected phantoms
