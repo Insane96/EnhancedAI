@@ -95,6 +95,8 @@ public class DrowningTargets extends Feature {
                     && this.mob.getY() < (double)(this.seaLevel)
                     && this.mob.getTarget() != null
                     && this.mob.getTarget().isAlive()
+                    //Grabbing a target held by another mob leaves the player in both mobs' passenger lists when the dismount is canceled
+                    && !(this.mob.getTarget().getVehicle() instanceof PathfinderMob)
                     && this.mob.getTarget().getAirSupply() <= 100
                     && this.mob.isWithinMeleeAttackRange(this.mob.getTarget())
                     && this.mob.hasLineOfSight(this.mob.getTarget());
