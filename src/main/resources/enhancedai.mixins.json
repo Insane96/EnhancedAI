@@ -20,6 +20,7 @@
         "MeleeAttackGoalMixin",
         "MobCategoryMixin",
         "PhantomAttackPlayerTargetGoalMixin",
+        "PhantomAttackStrategyGoalMixin",
         "PhantomMixin",
         "ProjectileUtilMixin",
         "RandomStrollGoalMixin",
