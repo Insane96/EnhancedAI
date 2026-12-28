@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.10.1
 * Fixed Guardians sometimes never releasing their laser after a hit and hitting continuously, mostly when mobs are set to target instantly
 
 # 4.3.10.0
