@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed Guardians sometimes never releasing their laser after a hit and hitting continuously, mostly when mobs are set to target instantly
+
 # 3.3.7.5
 * Fixed 'Blow up on death' not working correctly
   * Issue #250

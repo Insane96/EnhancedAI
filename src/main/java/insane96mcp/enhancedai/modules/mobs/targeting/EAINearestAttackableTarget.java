@@ -16,6 +16,8 @@ public class EAINearestAttackableTarget<T extends LivingEntity> extends ILNeares
 
     public TargetingConditions targetEntitySelectorXRay;
 
+    private int stopTick = -1;
+
     public EAINearestAttackableTarget(Mob goalOwnerIn, Class<T> targetClassIn, boolean mustSee, boolean mustReach, TargetingConditions targetingConditions) {
 		this(goalOwnerIn, targetClassIn, mustSee, mustReach, targetingConditions, 60);
     }
@@ -40,6 +42,8 @@ public class EAINearestAttackableTarget<T extends LivingEntity> extends ILNeares
 
     @Override
     public boolean canUse() {
+        if (this.wasStoppedThisTick())
+            return false;
         int targetChance = Targeting.TARGET_CHANCE.get(this.mob);
         if (targetChance > 0 && this.mob.getRandom().nextInt(targetChance) != 0)
             return false;
@@ -47,6 +51,17 @@ public class EAINearestAttackableTarget<T extends LivingEntity> extends ILNeares
             this.findTarget();
             return this.nearestTarget != null;
         }
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        this.stopTick = this.mob.tickCount;
+    }
+
+    /// Prevents finding a target again in the same tick the goal stopped, otherwise goals that reset when the target is set to null (e.g. guardians' attack resets the laser after a hit) never see it null and keep attacking with low target chances
+    protected boolean wasStoppedThisTick() {
+        return this.stopTick == this.mob.tickCount;
     }
 
     @Override
