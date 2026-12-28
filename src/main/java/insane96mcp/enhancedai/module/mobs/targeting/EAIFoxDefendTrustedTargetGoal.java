@@ -25,6 +25,8 @@ public class EAIFoxDefendTrustedTargetGoal extends EAINearestAttackableTarget<Li
     }
 
     public boolean canUse() {
+        if (this.wasStoppedThisTick())
+            return false;
         int targetChance = Targeting.TARGET_CHANCE.get(this.mob);
         if (targetChance > 0 && this.mob.getRandom().nextInt(targetChance) != 0)
             return false;

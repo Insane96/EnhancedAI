@@ -18,7 +18,8 @@ public class EAINearestHealableRaiderTargetGoal<T extends LivingEntity> extends 
     }
 
     public boolean canUse() {
-        if (this.vanillaGoal.getCooldown() > 0 || !this.mob.getRandom().nextBoolean())
+        if (this.wasStoppedThisTick()
+                || this.vanillaGoal.getCooldown() > 0 || !this.mob.getRandom().nextBoolean())
             return false;
         if (!((Raider) this.mob).hasActiveRaid())
             return false;

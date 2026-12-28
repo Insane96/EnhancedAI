@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed Guardians sometimes never releasing their laser after a hit and hitting continuously, mostly when mobs are set to target instantly
+
 # 4.3.10.0
 * Phantoms
   * Phantoms now fly through blocks like Vexes, and can target and keep attacking players they can't see (e.g. under a roof)
