@@ -39,6 +39,7 @@ public class Shielding extends JsonFeature {
 	public static final List<ObjTagValue<Item>> DEFAULT_SHIELD_BLOCK_CHANCE = List.of(
 			ObjTagValue.of("minecraft:shield", 0.40d, Registries.ITEM),
 			ObjTagValue.of("shieldsplus:wooden_shield", 0.20d, Registries.ITEM),
+			ObjTagValue.of("insanesurvivaloverhaul:flint_shield", 0.20d, Registries.ITEM),
 			ObjTagValue.of("shieldsplus:stone_shield", 0.30d, Registries.ITEM),
 			ObjTagValue.of("shieldsplus:copper_shield", 0.30d, Registries.ITEM),
 			ObjTagValue.of("shieldsplus:iron_shield", 0.40d, Registries.ITEM),

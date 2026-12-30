@@ -1,3 +1,7 @@
+# Upcoming
+* Mobs can now block with Insane's Survival Overhaul Flint Shield, like with the Wooden one
+  * Only applies to new configs
+
 # 4.3.11.0
 * Ghasts
   * Ghasts can now find players up to 32 blocks above or below them (vanilla is 4 blocks)
