@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.11.0
 * Ghasts
   * Ghasts can now find players up to 32 blocks above or below them (vanilla is 4 blocks)
     * The `enhancedai:ghast/change_targeting` entity type tag can be used to change the affected ghasts
