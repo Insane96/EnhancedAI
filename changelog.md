@@ -1,4 +1,4 @@
-# Upcoming
+# 4.3.11.1
 * Mobs can now block with Insane's Survival Overhaul Flint Shield, like with the Wooden one
   * Only applies to new configs
 
