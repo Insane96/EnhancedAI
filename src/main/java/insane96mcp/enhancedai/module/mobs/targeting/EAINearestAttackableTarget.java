@@ -161,7 +161,7 @@ public class EAINearestAttackableTarget<T extends LivingEntity> extends ILNeares
         }
     }
 
-    private boolean isPlayerTargetClass() {
+    public boolean isPlayerTargetClass() {
         return this.targetClass == Player.class || this.targetClass == ServerPlayer.class;
     }
 

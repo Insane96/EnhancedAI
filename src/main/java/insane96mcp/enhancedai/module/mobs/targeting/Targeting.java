@@ -273,8 +273,8 @@ public class Targeting extends Feature {
 		toAdd.forEach(wrappedGoal -> mob.targetSelector.addGoal(wrappedGoal.getPriority(), wrappedGoal.getGoal()));
 		if (!toRemove.isEmpty())
 			toRemove.forEach(mob.targetSelector::removeGoal);
-		//If I can't find a hurt by goal, add one to mobs that are now allowed switch target
-		else if (allowTargetSwitch) {
+		//If I can't find a hurt by goal, add one to mobs that are now allowed switch target (unless already added, as the same mob can join the level again)
+		else if (allowTargetSwitch && GoalHelper.getGoal(mob.targetSelector, EAIHurtByTargetGoal.class).isEmpty()) {
 			EAIHurtByTargetGoal newGoal = new EAIHurtByTargetGoal(mob);
 			mob.targetSelector.addGoal(0, newGoal);
 		}

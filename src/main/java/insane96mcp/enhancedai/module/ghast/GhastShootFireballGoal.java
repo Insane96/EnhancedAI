@@ -53,16 +53,18 @@ public class GhastShootFireballGoal extends Goal {
             if (this.chargeTime >= 10) {
                 if (--this.cooldownBetweenFireballs == 0) {
                     Vec3 vec3 = this.ghast.getViewVector(1f);
-                    double dirX = target.getX() - (this.ghast.getX() + vec3.x * 4d);
-                    double dirY = target.getY(0.7d) - (this.ghast.getY(0.5d));
-                    double dirZ = target.getZ() - (this.ghast.getZ() + vec3.z * 4d);
+                    //Aim from where the fireball spawns, otherwise it misses targets above or below the ghast
+                    Vec3 spawnPos = new Vec3(this.ghast.getX() + vec3.x * 3d, this.ghast.getY(0.5d) - 0.3d, this.ghast.getZ() + vec3.z * 3d);
+                    double dirX = target.getX() - spawnPos.x;
+                    double dirY = target.getY(0.5d) - spawnPos.y;
+                    double dirZ = target.getZ() - spawnPos.z;
                     if (!this.ghast.isSilent()) {
                         level.levelEvent(null, 1016, this.ghast.blockPosition(), 0);
                     }
 
                     double randomVariation = 0.5d * (fireballsToShot - 1);
                     LargeFireball largefireball = new LargeFireball(level, this.ghast, new Vec3(dirX + Mth.nextDouble(ghast.getRandom(), -randomVariation, randomVariation), dirY, dirZ + Mth.nextDouble(ghast.getRandom(), -randomVariation, randomVariation)), this.ghast.getExplosionPower());
-                    largefireball.setPos(this.ghast.getX() + vec3.x * 3d, this.ghast.getY(0.5d) - 0.3d, largefireball.getZ() + vec3.z * 3d);
+                    largefireball.setPos(spawnPos);
                     level.addFreshEntity(largefireball);
                     this.fireballsShot++;
                     this.cooldownBetweenFireballs = 5;

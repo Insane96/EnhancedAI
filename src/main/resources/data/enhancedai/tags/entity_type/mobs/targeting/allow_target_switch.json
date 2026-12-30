@@ -2,6 +2,7 @@
     "values": [
         "minecraft:creeper",
         "minecraft:enderman",
+        "minecraft:ghast",
         {
             "required": false,
             "id": "caverns_and_chasms:deeper"

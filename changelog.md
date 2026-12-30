@@ -1,3 +1,10 @@
+# Upcoming
+* Ghasts
+  * Ghasts can now find players up to 32 blocks above or below them (vanilla is 4 blocks)
+    * The `enhancedai:ghast/change_targeting` entity type tag can be used to change the affected ghasts
+  * Ghasts now target who attacks them
+  * Fixed Ghasts' fireballs missing targets above or below them
+
 # 4.3.10.1
 * Fixed Guardians sometimes never releasing their laser after a hit and hitting continuously, mostly when mobs are set to target instantly
 
